@@ -1,0 +1,250 @@
+[
+  {
+    "type": "write",
+    "question": "Write a Python program to print all even numbers from 1 to 50. Example Input: No input required. Example Output: 2\n4\n6\n...\n48\n50",
+    "answer": "for i in range(1,51):\n    if i%2==0:\n        print(i)"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to calculate factorial of a number using while loop. Example Input: 5. Example Output: 120",
+    "answer": "n=int(input('Enter number: '))\nfact=1\ni=1\nwhile i<=n:\n    fact*=i\n    i+=1\nprint(fact)"
+  },
+  {
+    "type": "function",
+    "question": "Complete the function to check if a number is prime. Example Input: is_prime(7). Example Output: True",
+    "code": "def is_prime(n):\n    ____\n    return True",
+    "answer": "for i in range(2,n):\n        if n%i==0:\n            return False"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to count vowels in a given string. Example Input: Hello. Example Output: 2",
+    "answer": "s=input('Enter string: ')\ncount=0\nfor ch in s.lower():\n    if ch in 'aeiou':\n        count+=1\nprint(count)"
+  },
+  {
+    "type": "function",
+    "question": "Complete the function to reverse a string. Example Input: reverse_string('hello'). Example Output: 'olleh'",
+    "code": "def reverse_string(s):\n    return ____",
+    "answer": "s[::-1]"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to find the largest element in a list. Example Input: 5 2 8 1. Example Output: 8",
+    "answer": "lst=[int(x) for x in input().split()]\nprint(max(lst))"
+  },
+  {
+    "type": "function",
+    "question": "Write a function to calculate Fibonacci series up to n terms. Example Input: fibonacci(5). Example Output: 0\n1\n1\n2\n3",
+    "code": "def fibonacci(n):\n    ____",
+    "answer": "a,b=0,1\nfor i in range(n):\n    print(a)\n    a,b=b,a+b"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to check if a string is a palindrome. Example Input: radar. Example Output: Palindrome",
+    "answer": "s=input('Enter string: ')\nif s==s[::-1]:\n    print('Palindrome')\nelse:\n    print('Not palindrome')"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to sum all numbers in a list. Example Input: 1 2 3 4. Example Output: 10",
+    "answer": "lst=[int(x) for x in input().split()]\nprint(sum(lst))"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to find common elements in two lists. Example Input: 1 2 3 4\n2 4 6. Example Output: [2, 4]",
+    "answer": "a=[int(x) for x in input().split()]\nb=[int(x) for x in input().split()]\nprint(list(set(a)&set(b)))"
+  },
+  {
+    "type": "fill",
+    "question": "Fill the missing code to remove duplicates from a list. Example Input: my_list = [1, 2, 2, 3]. Example Output: [1, 2, 3]",
+    "code": "my_list = [1,2,2,3]\nmy_list = list(____)\nprint(my_list)",
+    "answer": "set(my_list)"
+  },
+  {
+    "type": "fill",
+    "question": "Fill the missing code to sort a list without using sort(). Example Input: my_list = [3, 1, 2]. Example Output: [1, 2, 3]",
+    "code": "my_list = [3,1,2]\n____\nprint(my_list)",
+    "answer": "my_list = sorted(my_list)"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to merge two dictionaries. Example Input: a={'x':1}, b={'y':2}. Example Output: {'x':1, 'y':2}",
+    "answer": "a={'x':1}\nb={'y':2}\na.update(b)\nprint(a)"
+  },
+  {
+    "type": "function",
+    "question": "Complete the function to find GCD of two numbers. Example Input: gcd(48, 18). Example Output: 6",
+    "code": "def gcd(a,b):\n    ____\n    return ____",
+    "answer": "while b:\n        a,b=b,a%b\n    return a"
+  },
+  {
+    "type": "function",
+    "question": "Complete the function to find LCM of two numbers. Example Input: lcm(12, 18). Example Output: 36",
+    "code": "def lcm(a,b):\n    ____\n    return ____",
+    "answer": "g=lambda x,y: x if y==0 else g(y,x%y)\nreturn a*b//g(a,b)"
+  },
+  {
+    "type": "function",
+    "question": "Write a recursive function to calculate factorial of n. Example Input: factorial(5). Example Output: 120",
+    "code": "def factorial(n):\n    ____",
+    "answer": "if n==0:\n        return 1\n    else:\n        return n*factorial(n-1)"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to calculate sum of digits of a number. Example Input: 123. Example Output: 6",
+    "answer": "n=int(input())\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)"
+  },
+  {
+    "type": "function",
+    "question": "Check if a number is Armstrong number. Example Input: is_armstrong(153). Example Output: True",
+    "code": "def is_armstrong(n):\n    ____\n    return ____",
+    "answer": "s=sum(int(d)**3 for d in str(n))\nreturn s==n"
+  },
+  {
+    "type": "debug",
+    "question": "Fix the error in the code. Example Input: x = 10\nif x = 5:\n    print('x is 5'). Example Output: Use == for comparison",
+    "code": "x = 10\nif x = 5:\n    print('x is 5')",
+    "answer": "x == 5"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to print all prime numbers between 1 and 100. Example Input: No input required. Example Output: 2\n3\n5\n...\n97",
+    "answer": "for n in range(2,101):\n    for i in range(2,int(n**0.5)+1):\n        if n%i==0:\n            break\n    else:\n        print(n)"
+  },
+  {
+    "type": "function",
+    "question": "Complete the function to find sum of squares of numbers in a list. Example Input: sum_squares([1, 2, 3]). Example Output: 14",
+    "code": "def sum_squares(lst):\n    ____\n    return ____",
+    "answer": "total=sum(x**2 for x in lst)\nreturn total"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to flatten a nested list. Example Input: lst=[[1,2],[3,4]]. Example Output: [1, 2, 3, 4]",
+    "answer": "import itertools\nlst=[[1,2],[3,4]]\nprint(list(itertools.chain(*lst)))"
+  },
+  {
+    "type": "debug",
+    "question": "Fix the error handling division by zero. Example Input: a = 5, b = 0\ntry:\n    print(a/b)\nexcept:\n    print('Error'). Example Output: Error",
+    "code": "a = 5\nb = 0\ntry:\n    print(a/b)\nexcept:\n    print('Error')",
+    "answer": "except ZeroDivisionError:"
+  },
+  {
+    "type": "fill",
+    "question": "Fill the missing code for safe integer input using try-except. Example Input: 'abc'. Example Output: Invalid input",
+    "code": "try:\n    num = int(input('Enter a number: '))\nexcept ____:\n    print('Invalid input')",
+    "answer": "ValueError"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to demonstrate finally block execution. Example Input: No input required. Example Output: Error\nFinally block executed",
+    "answer": "try:\n    print(10/0)\nexcept:\n    print('Error')\nfinally:\n    print('Finally block executed')"
+  },
+  {
+    "type": "function",
+    "question": "Complete the function to calculate power of a number without ** operator. Example Input: power(2, 3). Example Output: 8",
+    "code": "def power(a,b):\n    result = 1\n    ____\n    return result",
+    "answer": "for i in range(b):\n        result*=a"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to find sum of all even numbers in a list. Example Input: [1, 2, 3, 4, 5, 6]. Example Output: 12",
+    "answer": "lst=[1,2,3,4,5,6]\nprint(sum(x for x in lst if x%2==0))"
+  },
+  {
+    "type": "fill",
+    "question": "Fill code to print multiplication table of a number. Example Input: n = 5. Example Output: 5\n10\n15\n...\n50",
+    "code": "n = 5\nfor i in ____:\n    print(n*i)",
+    "answer": "range(1,11)"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to count occurrences of each character in a string. Example Input: 'hello'. Example Output: h 1\ne 1\nl 2\no 1",
+    "answer": "s='hello'\nfor c in set(s):\n    print(c, s.count(c))"
+  },
+  {
+    "type": "fill",
+    "question": "Fill code to reverse a list without using reverse(). Example Input: my_list = [1, 2, 3]. Example Output: [3, 2, 1]",
+    "code": "my_list = [1,2,3]\n____\nprint(my_list)",
+    "answer": "my_list = my_list[::-1]"
+  },
+  {
+    "type": "write",
+    "question": "Write a Python program to find max and min in a list using loop. Example Input: [5, 2, 8, 1]. Example Output: 8 1",
+    "answer": "lst=[5,2,8,1]\nmaxi=mini=lst[0]\nfor x in lst:\n    if x>maxi:maxi=x\n    if x<mini:mini=x\nprint(maxi,mini)"
+  },
+  {
+    "type": "fill",
+    "question": "Remove all whitespaces from a string. Example Input: s = 'H e l l o'. Example Output: Hello",
+    "code": "s = 'H e l l o'\n____",
+    "answer": "s = s.replace(' ','')\nprint(s)"
+  },
+  {
+    "type": "fill",
+    "question": "Create dictionary from two lists. Example Input: keys = ['a', 'b'], values = [1, 2]. Example Output: {'a': 1, 'b': 2}",
+    "code": "keys = ['a','b']\nvalues = [1,2]\nd = ____",
+    "answer": "dict(zip(keys,values))"
+  },
+  {
+    "type": "function",
+    "question": "Check if a number is perfect number. Example Input: is_perfect(6). Example Output: True",
+    "code": "def is_perfect(n):\n    ____\n    return ____",
+    "answer": "s=sum(i for i in range(1,n) if n%i==0)\nreturn s==n"
+  },
+  {
+    "type": "write",
+    "question": "Print numbers divisible by 3 and 5 between 1 and 50. Example Input: No input required. Example Output: 15\n30\n45",
+    "answer": "for i in range(1,51):\n    if i%3==0 and i%5==0:\n        print(i)"
+  },
+  {
+    "type": "function",
+    "question": "Recursive sum of digits function. Example Input: sum_digits(123). Example Output: 6",
+    "code": "def sum_digits(n):\n    ____",
+    "answer": "if n==0:return 0\nreturn n%10+sum_digits(n//10)"
+  },
+  {
+    "type": "write",
+    "question": "Count uppercase and lowercase letters in a string. Example Input: 'HelloWorld'. Example Output: 5 5",
+    "answer": "s='HelloWorld'\nupper=sum(1 for c in s if c.isupper())\nlower=sum(1 for c in s if c.islower())\nprint(upper,lower)"
+  },
+  {
+    "type": "fill",
+    "question": "Find second largest number in a list. Example Input: lst = [5, 2, 9, 7]. Example Output: 7",
+    "code": "lst = [5,2,9,7]\nsecond = ____",
+    "answer": "sorted(lst)[-2]"
+  },
+  {
+    "type": "write",
+    "question": "Demonstrate nested loops. Example Input: No input required. Example Output: 0 0\n0 1\n1 0\n1 1\n2 0\n2 1",
+    "answer": "for i in range(3):\n    for j in range(2):\n        print(i,j)"
+  },
+  {
+    "type": "write",
+    "question": "Demonstrate logical operators (and, or, not). Example Input: a=True, b=False. Example Output: False\nTrue\nFalse",
+    "answer": "a,b=True,False\nprint(a and b)\nprint(a or b)\nprint(not a)"
+  },
+  {
+    "type": "fill",
+    "question": "Check if key exists in dictionary. Example Input: d = {'a':1}. Example Output: Exists",
+    "code": "d = {'a':1}\n____",
+    "answer": "if 'a' in d: print('Exists')"
+  },
+  {
+    "type": "function",
+    "question": "Return nth Fibonacci number using recursion. Example Input: fib(6). Example Output: 8",
+    "code": "def fib(n):\n    ____",
+    "answer": "if n<=1:return n\nreturn fib(n-1)+fib(n-2)"
+  },
+  {
+    "type": "write",
+    "question": "Demonstrate all arithmetic operators. Example Input: a=10, b=3. Example Output: 13 7 30 3.3333333333333335 3 1 1000",
+    "answer": "a,b=10,3\nprint(a+b,a-b,a*b,a/b,a//b,a%b,a**b)"
+  },
+  {
+    "type": "write",
+    "question": "Demonstrate string slicing and indexing. Example Input: s='Hello'. Example Output: H o ell",
+    "answer": "s='Hello'\nprint(s[0],s[-1],s[1:4])"
+  },
+  {
+    "type": "write",
+    "question": "Sum numbers from 1 to n using while loop. Example Input: 5. Example Output: 15",
+    "answer": "n=int(input())\ns=0\ni=1\nwhile i<=n:\n    s+=i\n    i+=1\nprint(s)"
+  }
+]

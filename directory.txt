@@ -1,0 +1,10 @@
+exam_portal/
+│
+├── app.py                 # Main Flask application
+├── questions.json         # All exam questions stored here
+├── templates/             # HTML templates folder
+│   ├── exam.html          # Exam page (questions + timer + submit button)
+│   ├── index.html         # Homepage / login page
+│   └── result.html        # Result page (after exam submission)
+└── static/                # Static files (CSS, JS, images)
+    └── style.css          # Styling for all HTML pages

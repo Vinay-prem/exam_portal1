@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Coding Exam</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.23.1/ace.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #7209b7;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #f8961e;
+      --dark: #212529;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 12px 30px;
+      font-size: 18px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .top-bar .timer {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .top-bar .violations {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .violations i {
+      color: var(--warning);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: white;
+      box-shadow: var(--box-shadow);
+      border-radius: var(--border-radius);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .question-counter {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: var(--dark);
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      color: var(--dark);
+      background-color: var(--light);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    .editor-container {
+      position: relative;
+      margin-bottom: 25px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    #editor {
+      height: 400px;
+      width: 100%;
+    }
+
+    .editor-header {
+      background: var(--dark);
+      color: white;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-header span {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .editor-header i {
+      margin-right: 8px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #runBtn {
+      background: linear-gradient(to right, var(--success), #4895ef);
+      color: white;
+    }
+
+    #runBtn:hover {
+      background: linear-gradient(to right, #4895ef, var(--success));
+    }
+
+    #nextBtn {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    #nextBtn:hover {
+      background: linear-gradient(to right, var(--secondary), var(--primary));
+    }
+
+    .output-container {
+      background: #1e1e1e;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .output-header {
+      background: #2d2d2d;
+      color: #f0f0f0;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    #output {
+      background: #1e1e1e;
+      color: #4af626;
+      padding: 20px;
+      height: 200px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .progress-container {
+      margin-top: 20px;
+      background-color: #e9ecef;
+      border-radius: 50px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .time-warning {
+      background: var(--warning);
+      color: white;
+      padding: 10px;
+      border-radius: var(--border-radius);
+      text-align: center;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .time-critical {
+      background: var(--danger);
+      color: white;
+      padding: 10px;
+      border-radius: var(--border-radius);
+      text-align: center;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    @media screen and (max-width: 768px) {
+      .container {
+        padding: 20px;
+        margin: 20px;
+      }
+      
+      .button-group {
+        flex-direction: column;
+      }
+      
+      button {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .top-bar {
+        padding: 10px 15px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="timer">
+    <i class="fas fa-clock"></i>
+    <span id="timer">70:00</span>
+  </div>
+  <div class="violations">
+    <i class="fas fa-exclamation-triangle"></i>
+    <span>Focus Violations: <span id="violation-count">0</span> / {{ max_violations }}</span>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Time Warning Messages -->
+  <div class="time-warning" id="timeWarning">
+    <i class="fas fa-exclamation-triangle"></i> Warning: Only 10 minutes remaining!
+  </div>
+  <div class="time-critical" id="timeCritical">
+    <i class="fas fa-skull-crossbones"></i> Critical: Only 5 minutes remaining!
+  </div>
+
+  <div class="header">
+    <div class="question-counter">Question {{ q_index }} of {{ total }}</div>
+    <h2>Python Coding Challenge</h2>
+  </div>
+
+  <div class="question-text">
+    {{ question['question'] }}
+  </div>
+
+  <div class="editor-container">
+    <div class="editor-header">
+      <span><i class="fas fa-code"></i> Python Code Editor</span>
+      <span><i class="fas fa-expand-arrows-alt"></i> Fullscreen: F11</span>
+    </div>
+    <div id="editor"></div>
+  </div>
+
+  <div class="button-group">
+    <button id="runBtn">
+      <i class="fas fa-play-circle"></i> Run Code
+    </button>
+    <button id="nextBtn">
+      <i class="fas fa-arrow-right"></i> Next Question
+    </button>
+  </div>
+
+  <div class="output-container">
+    <div class="output-header">
+      <i class="fas fa-terminal"></i> Output
+    </div>
+    <pre id="output">Your code output will appear here...</pre>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <div class="footer">
+    <p>Ensure your code runs correctly before proceeding to the next question.</p>
+    <p><strong>Total Exam Time: 70 minutes</strong></p>
+  </div>
+
+  <!-- Hidden form to submit the answer -->
+  <form id="nextForm" method="POST" action="/next">
+    <input type="hidden" name="user_code" id="user_code_input">
+  </form>
+</div>
+
+<script>
+  // === Global Timer for Entire Exam (70 minutes) ===
+  let totalExamTime = 70 * 60; // 70 minutes in seconds
+  let timeLeft = totalExamTime;
+  const timerDisplay = document.getElementById("timer");
+  const progressBar = document.getElementById("progress-bar");
+  const timeWarning = document.getElementById("timeWarning");
+  const timeCritical = document.getElementById("timeCritical");
+
+  // Load saved time from localStorage or start with full time
+  function initializeTimer() {
+    const savedTime = localStorage.getItem('totalExamTimeLeft');
+    if (savedTime) {
+      timeLeft = parseInt(savedTime);
+      // If saved time is invalid or exam completed, reset to full time
+      if (timeLeft <= 0 || isNaN(timeLeft)) {
+        timeLeft = totalExamTime;
+        localStorage.setItem('totalExamTimeLeft', timeLeft.toString());
+      }
+    } else {
+      timeLeft = totalExamTime;
+      localStorage.setItem('totalExamTimeLeft', timeLeft.toString());
+    }
+    updateTimerDisplay();
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Update progress bar
+    const progress = ((totalExamTime - timeLeft) / totalExamTime) * 100;
+    progressBar.style.width = `${progress}%`;
+    
+    // Color coding and warnings
+    if (timeLeft <= 5 * 60) { // 5 minutes left - CRITICAL
+      timerDisplay.style.color = '#f72585';
+      timeCritical.style.display = 'block';
+      timeWarning.style.display = 'none';
+    } else if (timeLeft <= 10 * 60) { // 10 minutes left - WARNING
+      timerDisplay.style.color = '#f8961e';
+      timeWarning.style.display = 'block';
+      timeCritical.style.display = 'none';
+    } else {
+      timerDisplay.style.color = '#4cc9f0';
+      timeWarning.style.display = 'none';
+      timeCritical.style.display = 'none';
+    }
+  }
+
+  function updateTimer() {
+    if (timeLeft <= 0) {
+      clearInterval(timerId);
+      // Time's up - automatically submit the exam
+      alert("⏰ Time's up! Your exam is being submitted automatically.");
+      document.getElementById("user_code_input").value = editor.getValue();
+      document.getElementById("nextForm").submit();
+      return;
+    }
+    
+    timeLeft--;
+    localStorage.setItem('totalExamTimeLeft', timeLeft.toString());
+    updateTimerDisplay();
+  }
+
+  // Initialize and start timer
+  initializeTimer();
+  const timerId = setInterval(updateTimer, 1000);
+
+  // === Focus Violation / Proctoring ===
+  let isWindowFocused = true;
+  let violationCount = parseInt("{{ current_violations | default(0) }}", 10);
+  const maxViolations = parseInt("{{ max_violations | default(0) }}", 10);
+  const violationDisplay = document.getElementById("violation-count");
+  violationDisplay.textContent = violationCount;
+
+  function sendViolationToServer() {
+    if (violationCount < maxViolations) {
+      fetch("/proctor_violation", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({})
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === "success") {
+          violationCount = data.violations;
+          violationDisplay.textContent = violationCount;
+          if (violationCount >= maxViolations) {
+            alert("🚫 Maximum focus violations reached! Your exam might be flagged.");
+          }
+        }
+      }).catch(err => console.error("Error sending violation:", err));
+    }
+  }
+
+  window.addEventListener('blur', () => { if(isWindowFocused){ isWindowFocused=false; sendViolationToServer(); }});
+  window.addEventListener('focus', () => { isWindowFocused=true; });
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden && isWindowFocused){ isWindowFocused=false; sendViolationToServer(); }
+    else{ isWindowFocused=true; }
+  });
+
+  // === Ace Editor Setup ===
+  let editor = ace.edit("editor");
+  editor.setTheme("ace/theme/monokai");
+  editor.session.setMode("ace/mode/python");
+  editor.setValue(`{{ initial_code | safe }}`);
+  editor.setOptions({
+    fontSize: "14px",
+    enableBasicAutocompletion: true,
+    enableLiveAutocompletion: true
+  });
+
+  // === Run Code ===
+  document.getElementById("runBtn").onclick = async () => {
+    const code = editor.getValue();
+    const outputElement = document.getElementById("output");
+    
+    // Show loading state
+    outputElement.textContent = "Running your code...";
+    outputElement.style.color = "#f0f0f0";
+    
+    try {
+      const response = await fetch("/run_code", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({code})
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const output = await response.text();
+      outputElement.textContent = output || "Code executed successfully (no output).";
+      outputElement.style.color = "#4af626";
+    } catch (error) {
+      outputElement.textContent = `Error: ${error.message}`;
+      outputElement.style.color = "#ff6b6b";
+    }
+  };
+
+  // === Next Question ===
+  document.getElementById("nextBtn").onclick = () => {
+    // Save current code to hidden input before submitting
+    document.getElementById("user_code_input").value = editor.getValue();
+    document.getElementById("nextForm").submit();
+  };
+
+  // Auto-save code every 30 seconds
+  setInterval(() => {
+    const currentCode = editor.getValue();
+    localStorage.setItem('savedCode_{{ q_index }}', currentCode);
+  }, 30000);
+
+  // Load saved code when page loads
+  window.addEventListener('load', () => {
+    const savedCode = localStorage.getItem('savedCode_{{ q_index }}');
+    if (savedCode && savedCode !== editor.getValue()) {
+      if (confirm('We found saved code for this question. Do you want to load it?')) {
+        editor.setValue(savedCode);
+      }
+    }
+  });
+
+  // Clear timer when exam completes
+  window.addEventListener('beforeunload', function() {
+    // Don't clear the timer - we want it to persist across questions
+    // localStorage.removeItem('totalExamTimeLeft');
+  });
+</script>
+
+</body>
+</html>

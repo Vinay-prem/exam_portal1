@@ -1,0 +1,153 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #282c34; /* Dark background */
+    color: #f8f8f2; /* Light text */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    box-sizing: border-box; /* Include padding/border in element's total width and height */
+    padding-top: 60px; /* Space for fixed timer bar */
+}
+
+/* Container for main content */
+.container {
+    background-color: #3a404a; /* Slightly lighter dark background for content */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    text-align: center;
+    width: 90%; /* Responsive width */
+    max-width: 800px; /* Max width for larger screens */
+    margin-bottom: 20px; /* Space from bottom */
+}
+
+/* Headings */
+h1, h2 {
+    color: #61dafb; /* Accent color */
+    margin-bottom: 20px;
+}
+
+/* Paragraphs */
+p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* Labels for form elements */
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    text-align: left; /* Align text to left within container */
+}
+
+/* Text input fields */
+input[type="text"],
+input[type="email"] {
+    width: calc(100% - 22px); /* Full width minus padding and border */
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #555; /* Darker border */
+    border-radius: 4px;
+    background-color: #282c34; /* Same as body background for consistency */
+    color: #f8f8f2; /* Light text */
+    font-size: 1em;
+}
+
+/* Buttons and links styled as buttons */
+button, a {
+    background-color: #61dafb; /* Accent color */
+    color: #282c34; /* Dark text for contrast */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    text-decoration: none; /* Remove underline from links */
+    display: inline-block; /* Allow side-by-side buttons */
+    margin: 5px;
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+button:hover, a:hover {
+    background-color: #21a1f1; /* Darker accent on hover */
+}
+
+/* Preformatted text (for code output) */
+pre {
+    text-align: left;
+    white-space: pre-wrap; /* Wrap long lines */
+    word-wrap: break-word; /* Break words if they are too long */
+    font-family: 'Courier New', Courier, monospace; /* Monospace font for code */
+    background: #111; /* Very dark background */
+    color: #0f0; /* Green text for output */
+    padding: 10px;
+    height: 150px;
+    overflow: auto; /* Scroll if content overflows */
+    border-radius: 4px;
+    border: 1px solid #333;
+    margin-top: 20px;
+}
+
+/* Ace Editor specific styling (adjust as needed) */
+#editor {
+    text-align: left;
+    border-radius: 4px;
+    overflow: hidden; /* Ensure editor content respects border-radius */
+}
+
+/* Fixed timer bar at the top */
+.timer-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #3a404a; /* Matches container background */
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 1.2em;
+    color: #f8f8f2;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Shadow for depth */
+    z-index: 1000; /* Ensure it stays on top */
+    display: flex; /* Use flexbox for alignment */
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Center items vertically */
+    gap: 20px; /* Space between timer and violation display */
+}
+
+/* Timer display specific styling */
+#timer {
+    color: #ff6188; /* Red/pink for timer */
+    font-weight: bold;
+}
+
+/* Violation display styling */
+#violation-display {
+    color: #f8f8f2;
+    font-weight: normal;
+}
+
+#violation-display span {
+    color: #ff6188; /* Match timer color for emphasis */
+    font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    .timer-bar {
+        font-size: 1em;
+        flex-direction: column; /* Stack timer and violations on small screens */
+        padding: 5px 10px;
+    }
+    input[type="text"],
+    input[type="email"],
+    button, a {
+        font-size: 0.9em;
+        padding: 8px 15px;
+    }
+}

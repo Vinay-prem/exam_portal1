@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exam Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      background: white;
+      width: 450px;
+      margin: 80px auto;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+      padding: 30px 40px;
+      text-align: center;
+    }
+    h1 {
+      color: #0078ff;
+      margin-bottom: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px;
+      font-size: 14px;
+    }
+    th {
+      color: #0078ff;
+      border-bottom: 1px solid #ccc;
+    }
+    tr:nth-child(even) td {
+      background: #f9f9f9;
+    }
+    .summary {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #333;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #0078ff;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    a:hover {
+      background: #005ecb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Exam Completed</h1>
+    <p><strong>User:</strong> {{ user }}</p>
+
+    <table>
+      <tr><th>Questions Attempted</th><td>{{ attempted }} / {{ total }}</td></tr>
+      <!-- <tr><th>Correct Answers</th><td>{{ correct }}</td></tr>
+      <tr><th>Wrong Answers</th><td>{{ wrong }}</td></tr>
+      <tr><th>Total Marks</th><td>{{ marks }}</td></tr> -->
+      <tr><th>Accuracy</th><td>{{ accuracy }}%</td></tr>
+      <tr><th>Focus Violations</th><td>{{ focus_violations }}</td></tr>
+    </table>
+
+    <div class="summary">
+      <p>An email with your detailed results has been sent to your trainer - Vinay Prem</p>
+    </div>
+
+    <a href="/">Back to Home</a>
+  </div>
+</body>
+</html>
